@@ -33,8 +33,11 @@ class Tender(BaseModel):
     issuing_authority: str = "Ministry of Petroleum and Natural Gas (MoPNG)"
     tender_ref: str
     estimated_cost_inr: float
+    cost_buffer_inr: float = 0.0
     emd_amount_inr: float
     qcbs_ratio: str = "70:30"  # 70% Quality, 30% Cost
+    expected_duration_months: int = 12
+    duration_buffer_months: int = 0
     requirements: List[TenderRequirement] = []
     boq_items: List[TenderBoQItem] = []
     created_at: Optional[str] = None

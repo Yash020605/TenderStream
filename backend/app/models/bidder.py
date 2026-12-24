@@ -41,6 +41,8 @@ class Bidder(BaseModel):
     gstin: Optional[str] = None
     cin: Optional[str] = None
     years_experience: float = 0.0
+    earlier_works_score: float = 0.0
+    warranty_months: int = 0
     financial_profile: FinancialProfile = Field(default_factory=FinancialProfile)
     certificates: List[Certificate] = []
     machinery_owned: List[str] = []

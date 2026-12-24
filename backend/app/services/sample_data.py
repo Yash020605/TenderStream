@@ -352,6 +352,8 @@ def get_sample_bidders() -> List[Bidder]:
         gstin="27AAACL1234F1Z8",
         cin="L99999MH1946PLC004768",
         years_experience=11.5,
+        earlier_works_score=9.5,
+        warranty_months=24,
         financial_profile=FinancialProfile(
             turnover_fy21_inr=220000000.0,
             turnover_fy22_inr=260000000.0,
@@ -394,6 +396,8 @@ def get_sample_bidders() -> List[Bidder]:
         gstin="07AACCA9988G1Z1",
         cin="U45200DL2018PTC334511",
         years_experience=6.0,
+        earlier_works_score=4.0,
+        warranty_months=12,
         financial_profile=FinancialProfile(
             turnover_fy21_inr=105000000.0,
             turnover_fy22_inr=115000000.0,
@@ -435,6 +439,8 @@ def get_sample_bidders() -> List[Bidder]:
         gstin="07AAACZ1122D1Z9",
         cin="U28112DL2019PTC345678",
         years_experience=5.5,
+        earlier_works_score=6.0,
+        warranty_months=18,
         financial_profile=FinancialProfile(
             turnover_fy21_inr=160000000.0,
             turnover_fy22_inr=175000000.0,

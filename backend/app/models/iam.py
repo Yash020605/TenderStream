@@ -3,10 +3,9 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 class UserRole(str, Enum):
-    OCR_OPERATOR = "OCR_OPERATOR"                     # Ingestion, OCR trigger, scan verification
-    TECHNICAL_SCRUTINIZER = "TECHNICAL_SCRUTINIZER"   # Review compliance, verify evidence, submit remarks
-    CHIEF_EXECUTIVE = "CHIEF_EXECUTIVE"               # Committee Chairman: Threshold tuning, final QCBS approval
-    VIGILANCE_OFFICER = "VIGILANCE_OFFICER"           # CVC: Cartel audit, forensics, tamper-proof logs
+    OFFICER = "OFFICER"
+    CONTRACTOR = "CONTRACTOR"
+    RESIDENT = "RESIDENT"
 
 class UserPermission(str, Enum):
     UPLOAD_DOCUMENTS = "UPLOAD_DOCUMENTS"

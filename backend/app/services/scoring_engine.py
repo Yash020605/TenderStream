@@ -58,10 +58,20 @@ class ScoringEngine:
                 alt_flag = True
                 alt_discount_pct = round(((benchmark_cost - bid_amount) / benchmark_cost) * 100.0, 1)
 
+            # Adjust TS based on new criteria: earlier works, warranty, complaints
+            from app.services.complaint_service import ComplaintService
+            complaints = [c for c in ComplaintService.get_all_complaints() if c.contractor_name == bidder.company_name]
+            complaint_penalty = len(complaints) * 5.0
+            works_bonus = bidder.earlier_works_score * 2.0
+            warranty_bonus = max(0, bidder.warranty_months - 12) * 0.5
+            ts = ts + works_bonus + warranty_bonus - complaint_penalty
+            ts = max(0, min(100, ts))
+
             # Financial normalization (Fs = (Fmin / F) * 100)
             if is_qualified and min_fin_quote > 0 and bid_amount > 0:
                 fs = round((min_fin_quote / bid_amount) * 100.0, 2)
                 composite_score = round((ts * weight_tech) + (fs * weight_fin), 2)
+
             else:
                 fs = 0.0
                 composite_score = 0.0

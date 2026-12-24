@@ -22,6 +22,24 @@ sample_morth = get_sample_morth_tender()
 ACTIVE_TENDERS[sample_mopng.id] = sample_mopng
 ACTIVE_TENDERS[sample_morth.id] = sample_morth
 
+@router.get("/", response_model=List[Tender])
+async def get_all_tenders():
+    """Returns all active tenders."""
+    return list(ACTIVE_TENDERS.values())
+
+@router.post("/", response_model=Tender)
+async def create_tender(tender: Tender):
+    if not tender.id:
+        import uuid
+        tender.id = f"TND-{uuid.uuid4().hex[:8].upper()}"
+    
+    # 20% automatic buffer for officer's tenders
+    tender.cost_buffer_inr = tender.estimated_cost_inr * 0.20
+    tender.duration_buffer_months = int(tender.expected_duration_months * 0.20)
+    
+    ACTIVE_TENDERS[tender.id] = tender
+    return tender
+
 @router.get("/standards", response_model=List[TenderRequirement])
 async def get_government_standards_library():
     """Returns the comprehensive 12-criteria CPWD/MoPNG/GeM statutory standards library."""

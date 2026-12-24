@@ -3,14 +3,14 @@ import uuid
 from typing import List, Optional
 from app.models.iam import UserProfile, UserRole, UserPermission, AuditLogEntry
 
-# Pre-configured Government Evaluation Personas
+# Pre-configured Users
 DEFAULT_USERS = [
     UserProfile(
-        id="USR-EXEC-01",
-        name="Shri Rajesh Kumar, IAS",
-        designation="Joint Secretary & Chairman, TEC",
-        department="Ministry of Petroleum and Natural Gas",
-        role=UserRole.CHIEF_EXECUTIVE,
+        id="USR-OFF-01",
+        name="Shri Rajesh Kumar",
+        designation="Evaluation Officer",
+        department="Tender Evaluation Committee",
+        role=UserRole.OFFICER,
         permissions=[
             UserPermission.MODIFY_THRESHOLDS,
             UserPermission.APPROVE_EVALUATION,
@@ -20,39 +20,22 @@ DEFAULT_USERS = [
         ]
     ),
     UserProfile(
-        id="USR-TECH-02",
-        name="Dr. Priya Sharma",
-        designation="Chief Executive Engineer (Pipelines)",
-        department="GAIL / MoPNG Technical Scrutiny Wing",
-        role=UserRole.TECHNICAL_SCRUTINIZER,
+        id="USR-CON-01",
+        name="L&T Hydrocarbon Engineering",
+        designation="Contractor Representative",
+        department="Bidding Contractor",
+        role=UserRole.CONTRACTOR,
         permissions=[
-            UserPermission.VERIFY_COMPLIANCE,
-            UserPermission.UPLOAD_DOCUMENTS,
-            UserPermission.EXPORT_REPORTS
+            UserPermission.UPLOAD_DOCUMENTS
         ]
     ),
     UserProfile(
-        id="USR-VIG-03",
-        name="Shri Anil Verma",
-        designation="Chief Vigilance Officer (CVO)",
-        department="Central Vigilance Commission / MoPNG",
-        role=UserRole.VIGILANCE_OFFICER,
-        permissions=[
-            UserPermission.VIEW_FORENSICS,
-            UserPermission.VIEW_AUDIT_LOGS,
-            UserPermission.EXPORT_REPORTS
-        ]
-    ),
-    UserProfile(
-        id="USR-OCR-04",
-        name="Suresh Patil",
-        designation="Document Ingestion & OCR Operator",
-        department="National Informatics Centre (NIC) Procurement Support",
-        role=UserRole.OCR_OPERATOR,
-        permissions=[
-            UserPermission.UPLOAD_DOCUMENTS,
-            UserPermission.TRIGGER_OCR
-        ]
+        id="USR-RES-01",
+        name="Rahul Verma",
+        designation="Local Resident",
+        department="Public",
+        role=UserRole.RESIDENT,
+        permissions=[]
     )
 ]
 
@@ -89,4 +72,3 @@ class IAMService:
 # Seed initial logs
 _admin = DEFAULT_USERS[0]
 IAMService.log_action(_admin, "SYSTEM_INITIALIZATION", "Procurement Engine", "System started with CVC Compliance Mode Active")
-IAMService.log_action(DEFAULT_USERS[3], "SAMPLE_DATA_LOADED", "Tender: MOPNG-TND-2024-881", "Ingested MoPNG Gas Pipeline Tender & 3 Bidder Dossiers")
